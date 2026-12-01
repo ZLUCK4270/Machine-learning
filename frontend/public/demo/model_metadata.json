@@ -1,0 +1,245 @@
+{
+  "best_model_name": "Árbol de Decisión",
+  "best_params": {
+    "max_depth": 4,
+    "min_samples_leaf": 12
+  },
+  "best_model_metrics": {
+    "accuracy": 0.8,
+    "precision_macro": 0.8019,
+    "recall_macro": 0.7718,
+    "f1_macro": 0.7827,
+    "f1_weighted": 0.7983,
+    "recall_bajo": 0.75,
+    "f1_bajo": 0.75,
+    "selection_score": 0.7747,
+    "fn_bajo": 5,
+    "fp_bajo": 5,
+    "pedagogical_cost": 30.0,
+    "per_class": {
+      "Bajo": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1_score": 0.75,
+        "support": 20
+      },
+      "Medio": {
+        "precision": 0.7848,
+        "recall": 0.8732,
+        "f1_score": 0.8267,
+        "support": 71
+      },
+      "Alto": {
+        "precision": 0.871,
+        "recall": 0.6923,
+        "f1_score": 0.7714,
+        "support": 39
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        5,
+        0
+      ],
+      [
+        5,
+        62,
+        4
+      ],
+      [
+        0,
+        12,
+        27
+      ]
+    ],
+    "roc_auc_ovr": 0.8915,
+    "pr_auc_bajo": 0.7794,
+    "brier_bajo": 0.0637,
+    "best_params": {
+      "max_depth": 4,
+      "min_samples_leaf": 12
+    },
+    "cv_accuracy_mean": 0.8169,
+    "cv_accuracy_std": 0.0308,
+    "cv_f1_macro_mean": 0.8083,
+    "cv_f1_macro_std": 0.0328
+  },
+  "selection_criterion": "0.45 * f1_macro + 0.35 * recall_bajo + 0.20 * accuracy",
+  "go_no_go": {
+    "status": "CONDITIONAL_GO",
+    "checks": {
+      "recall_bajo": true,
+      "f1_macro": true,
+      "accuracy": true,
+      "fairness_gap": false
+    },
+    "rationale": "Desempeño global aprobado, pero presenta brechas en: fairness_gap. Apto como apoyo docente con monitoreo activo y revisión de casos límite."
+  },
+  "primary_dataset": "C:\\Users\\LUCIANO\\Downloads\\ENTREGABLE_ML\\student\\student-por.csv",
+  "train_rows": 519,
+  "test_rows": 130,
+  "feature_columns": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2",
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic"
+  ],
+  "numeric_features": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2"
+  ],
+  "categorical_features": [
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic"
+  ],
+  "engineered_features": [
+    "total_alcohol",
+    "parent_edu_avg",
+    "absences_log",
+    "grade_avg",
+    "grade_trend"
+  ],
+  "class_labels": [
+    "Alto",
+    "Bajo",
+    "Medio"
+  ],
+  "target_col": "nivel_rendimiento",
+  "excluded_for_anti_leakage": [
+    "G3"
+  ],
+  "top_permutation_features": [
+    {
+      "feature": "G2",
+      "importance_mean": 0.3944,
+      "importance_std": 0.0524
+    },
+    {
+      "feature": "G1",
+      "importance_mean": 0.1058,
+      "importance_std": 0.0464
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "Medu",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "studytime",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "failures",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "Fedu",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "traveltime",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "freetime",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "famrel",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "goout",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "Dalc",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "health",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "Walc",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "school",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    }
+  ]
+}

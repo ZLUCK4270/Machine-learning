@@ -1,0 +1,21 @@
+[
+  {
+    "run_id": "20261201T034320Z",
+    "timestamp_utc": "2026-12-01T03:43:20.278569+00:00",
+    "dataset": "student-por.csv",
+    "dataset_sha256_prefix": "a7594a11d7771c0e",
+    "best_model_name": "Árbol de Decisión",
+    "best_params": {
+      "max_depth": 4,
+      "min_samples_leaf": 12
+    },
+    "accuracy": 0.8,
+    "f1_macro": 0.7827,
+    "recall_bajo": 0.75,
+    "roc_auc_ovr": 0.8915,
+    "pr_auc_bajo": 0.7794,
+    "brier_bajo": 0.0637,
+    "pedagogical_cost": 30.0,
+    "go_no_go_status": "CONDITIONAL_GO"
+  }
+]

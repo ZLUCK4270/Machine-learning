@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/constants.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/sidebar.tsx","./src/services/api.ts","./src/views/batchdriftview.tsx","./src/views/fairnessauditview.tsx","./src/views/individualview.tsx","./src/views/modelsedaview.tsx","./src/views/overviewview.tsx"],"version":"5.9.3"}

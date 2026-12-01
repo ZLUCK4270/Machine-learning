@@ -130,6 +130,68 @@ export const STUDENT_PRESETS: Array<{
   },
 ];
 
+export const VARIABLE_ES: Record<string, string> = {
+  school: "Institución educativa",
+  sex: "Sexo",
+  age: "Edad del estudiante",
+  address: "Zona de residencia",
+  famsize: "Tamaño familiar",
+  Pstatus: "Convivencia parental",
+  Medu: "Educación de la madre",
+  Fedu: "Educación del padre",
+  Mjob: "Ocupación de la madre",
+  Fjob: "Ocupación del padre",
+  reason: "Motivo de elección escolar",
+  guardian: "Tutor legal",
+  traveltime: "Tiempo de traslado",
+  studytime: "Horas de estudio semanal",
+  failures: "Reprobaciones previas",
+  schoolsup: "Apoyo educativo escolar",
+  famsup: "Apoyo educativo familiar",
+  paid: "Clases particulares pagadas",
+  activities: "Actividades extracurriculares",
+  nursery: "Asistió a educación inicial",
+  higher: "Aspira a educación superior",
+  internet: "Acceso a internet en casa",
+  romantic: "Relación sentimental",
+  famrel: "Calidad relación familiar",
+  freetime: "Tiempo libre tras clases",
+  goout: "Salidas con amigos",
+  Dalc: "Consumo alcohol entre semana",
+  Walc: "Consumo alcohol fin de semana",
+  health: "Estado de salud actual",
+  absences: "Número de ausencias",
+  G1: "Nota 1.º periodo",
+  G2: "Nota 2.º periodo",
+  G3: "Nota final",
+  grade_avg: "Promedio parcial (G1 y G2)",
+  grade_trend: "Tendencia entre parciales (G2 - G1)",
+  total_alcohol: "Consumo total de alcohol",
+  parent_edu_avg: "Promedio educativo parental",
+  absences_log: "Logaritmo de ausencias",
+};
+
+export const VALUE_ES: Record<string, string> = {
+  F: "Femenino",
+  M: "Masculino",
+  GP: "Gabriel Pereira",
+  MS: "Mousinho da Silveira",
+  R: "Rural",
+  U: "Urbana",
+  yes: "Sí",
+  no: "No",
+};
+
+export function formatFeature(name: string): string {
+  const desc = VARIABLE_ES[name];
+  return desc ? `${name} (${desc})` : name;
+}
+
+export function formatGroupValue(val: string): string {
+  const desc = VALUE_ES[val];
+  return desc ? `${val} (${desc})` : val;
+}
+
 export const CATEGORICAL_OPTIONS: Record<string, Array<{ value: string; label: string }>> = {
   school: [
     { value: "GP", label: "GP (Gabriel Pereira)" },
@@ -144,40 +206,40 @@ export const CATEGORICAL_OPTIONS: Record<string, Array<{ value: string; label: s
     { value: "R", label: "R (Rural)" },
   ],
   famsize: [
-    { value: "GT3", label: "GT3 (> 3 integrantes)" },
-    { value: "LE3", label: "LE3 (<= 3 integrantes)" },
+    { value: "GT3", label: "GT3 (Más de 3 integrantes)" },
+    { value: "LE3", label: "LE3 (3 o menos integrantes)" },
   ],
   Pstatus: [
     { value: "T", label: "T (Padres conviven)" },
-    { value: "A", label: "A (Separados)" },
+    { value: "A", label: "A (Padres separados)" },
   ],
   Mjob: [
-    { value: "at_home", label: "Hogar (at_home)" },
-    { value: "health", label: "Salud (health)" },
-    { value: "other", label: "Otro (other)" },
-    { value: "services", label: "Servicios (services)" },
-    { value: "teacher", label: "Docencia (teacher)" },
+    { value: "at_home", label: "at_home (En casa)" },
+    { value: "health", label: "health (Salud)" },
+    { value: "other", label: "other (Otro)" },
+    { value: "services", label: "services (Servicios públicos)" },
+    { value: "teacher", label: "teacher (Docencia)" },
   ],
   Fjob: [
-    { value: "at_home", label: "Hogar (at_home)" },
-    { value: "health", label: "Salud (health)" },
-    { value: "other", label: "Otro (other)" },
-    { value: "services", label: "Servicios (services)" },
-    { value: "teacher", label: "Docencia (teacher)" },
+    { value: "at_home", label: "at_home (En casa)" },
+    { value: "health", label: "health (Salud)" },
+    { value: "other", label: "other (Otro)" },
+    { value: "services", label: "services (Servicios públicos)" },
+    { value: "teacher", label: "teacher (Docencia)" },
   ],
   reason: [
-    { value: "course", label: "Preferencia curricular (course)" },
-    { value: "home", label: "Cercanía al hogar (home)" },
-    { value: "reputation", label: "Reputación escolar (reputation)" },
-    { value: "other", label: "Otro (other)" },
+    { value: "course", label: "course (Preferencia de curso)" },
+    { value: "home", label: "home (Cercanía al hogar)" },
+    { value: "reputation", label: "reputation (Reputación escolar)" },
+    { value: "other", label: "other (Otro)" },
   ],
   guardian: [
-    { value: "mother", label: "Madre" },
-    { value: "father", label: "Padre" },
-    { value: "other", label: "Otro tutor" },
+    { value: "mother", label: "mother (Madre)" },
+    { value: "father", label: "father (Padre)" },
+    { value: "other", label: "other (Otro tutor)" },
   ],
   yesNo: [
-    { value: "no", label: "No" },
-    { value: "yes", label: "Sí" },
+    { value: "no", label: "no (No)" },
+    { value: "yes", label: "yes (Sí)" },
   ],
 };

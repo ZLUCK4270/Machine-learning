@@ -7,7 +7,7 @@ import {
   Play,
   UploadCloud,
 } from "lucide-react";
-import { CLASS_ORDER, LEVEL_STYLES } from "../constants";
+import { CLASS_ORDER, LEVEL_STYLES, formatFeature } from "../constants";
 import {
   isLiveApiConfigured,
   predictBatchCsvLive,
@@ -224,7 +224,9 @@ export function BatchDriftView() {
                   {batchResult.drift.drifted_features.length > 0 && (
                     <p className="font-mono-num mt-1.5 text-xs font-semibold">
                       Variables con desplazamiento:{" "}
-                      {batchResult.drift.drifted_features.join(", ")}
+                      {batchResult.drift.drifted_features
+                        .map((f) => formatFeature(f))
+                        .join(", ")}
                     </p>
                   )}
                 </div>
@@ -304,10 +306,10 @@ export function BatchDriftView() {
               <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
                 <thead className="sticky top-0 bg-slate-50 text-slate-600">
                   <tr>
-                    <th className="px-3 py-2.5 font-semibold">G1</th>
-                    <th className="px-3 py-2.5 font-semibold">G2</th>
-                    <th className="px-3 py-2.5 font-semibold">Ausencias</th>
-                    <th className="px-3 py-2.5 font-semibold">Reprob.</th>
+                    <th className="px-3 py-2.5 font-semibold">G1 (1.º per.)</th>
+                    <th className="px-3 py-2.5 font-semibold">G2 (2.º per.)</th>
+                    <th className="px-3 py-2.5 font-semibold">absences (Ausencias)</th>
+                    <th className="px-3 py-2.5 font-semibold">failures (Reprobaciones)</th>
                     <th className="px-3 py-2.5 font-semibold">Predicho</th>
                     <th className="px-3 py-2.5 font-semibold">P(Bajo)</th>
                     <th className="px-3 py-2.5 font-semibold">P(Medio)</th>

@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { CLASS_ORDER } from "../constants";
+import { CLASS_ORDER, formatFeature } from "../constants";
 import type { DashboardData, ModelEvaluation } from "../types";
 
 interface ModelsEdaViewProps {
@@ -69,7 +69,10 @@ export function ModelsEdaView({ data }: ModelsEdaViewProps) {
     ? Math.max(...activeMatrix.confusion_matrix.flat(), 1)
     : 1;
 
-  const permTop = (evaluation.top_permutation_features ?? []).slice(0, 8);
+  const permTop = (evaluation.top_permutation_features ?? []).slice(0, 8).map((item) => ({
+    ...item,
+    featureLabel: formatFeature(item.feature),
+  }));
   const outliers = eda.outlier_analysis;
   const chi2Rows = eda.categorical_chi2_tests ?? [];
 
@@ -268,10 +271,10 @@ export function ModelsEdaView({ data }: ModelsEdaViewProps) {
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis
-                  dataKey="feature"
+                  dataKey="featureLabel"
                   type="category"
-                  width={80}
-                  tick={{ fontSize: 11 }}
+                  width={150}
+                  tick={{ fontSize: 10 }}
                 />
                 <Tooltip />
                 <Bar dataKey="importance_mean" fill="#059669" radius={[0, 4, 4, 0]} />
@@ -305,7 +308,7 @@ export function ModelsEdaView({ data }: ModelsEdaViewProps) {
                     {Object.entries(outliers.iqr_by_column).map(([col, stats]) => (
                       <tr key={col}>
                         <td className="font-mono-num px-3 py-2 font-semibold">
-                          {col}
+                          {formatFeature(col)}
                         </td>
                         <td className="font-mono-num px-3 py-2">
                           {stats.q1} – {stats.q3}
@@ -344,7 +347,7 @@ export function ModelsEdaView({ data }: ModelsEdaViewProps) {
                     {chi2Rows.map((row) => (
                       <tr key={row.variable}>
                         <td className="font-mono-num px-3 py-2 font-semibold">
-                          {row.variable}
+                          {formatFeature(row.variable)}
                         </td>
                         <td className="font-mono-num px-3 py-2">{row.chi2}</td>
                         <td className="font-mono-num px-3 py-2">{row.p_value}</td>

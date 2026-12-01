@@ -1,15 +1,10 @@
 import { AlertTriangle, CheckCircle2, History, RefreshCw } from "lucide-react";
+import { formatFeature, formatGroupValue } from "../constants";
 import type { DashboardData } from "../types";
 
 interface FairnessAuditViewProps {
   data: DashboardData;
 }
-
-const ATTR_TITLES: Record<string, string> = {
-  sex: "Sexo (sex)",
-  school: "Institución (school)",
-  address: "Zona de residencia (address)",
-};
 
 export function FairnessAuditView({ data }: FairnessAuditViewProps) {
   const { fairness, registry } = data;
@@ -28,7 +23,7 @@ export function FairnessAuditView({ data }: FairnessAuditViewProps) {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h2 className="text-sm font-bold text-[#0F172A]">
-                  {ATTR_TITLES[attr] ?? attr}
+                  {formatFeature(attr)}
                 </h2>
                 <p className="font-mono-num mt-0.5 text-xs text-slate-500">
                   Brecha máx. Recall(Bajo): {info.max_recall_bajo_gap.toFixed(4)}
@@ -62,7 +57,7 @@ export function FairnessAuditView({ data }: FairnessAuditViewProps) {
                   {Object.entries(info.groups).map(([grp, vals]) => (
                     <tr key={grp}>
                       <td className="font-mono-num px-2.5 py-2 font-bold">
-                        {grp}
+                        {formatGroupValue(grp)}
                       </td>
                       <td className="font-mono-num px-2.5 py-2">
                         {vals.count} ({vals.support_bajo})
@@ -113,13 +108,13 @@ export function FairnessAuditView({ data }: FairnessAuditViewProps) {
             <thead className="bg-slate-50 text-slate-600">
               <tr>
                 <th className="px-3 py-2.5">ID Test</th>
-                <th className="px-3 py-2.5">G1</th>
-                <th className="px-3 py-2.5">G2</th>
-                <th className="px-3 py-2.5">Ausencias</th>
-                <th className="px-3 py-2.5">Reprob.</th>
-                <th className="px-3 py-2.5">Estudio</th>
-                <th className="px-3 py-2.5">Sexo</th>
-                <th className="px-3 py-2.5">Escuela</th>
+                <th className="px-3 py-2.5">G1 (1.º)</th>
+                <th className="px-3 py-2.5">G2 (2.º)</th>
+                <th className="px-3 py-2.5">absences (Aus.)</th>
+                <th className="px-3 py-2.5">failures (Repr.)</th>
+                <th className="px-3 py-2.5">studytime (Est.)</th>
+                <th className="px-3 py-2.5">sex (Sexo)</th>
+                <th className="px-3 py-2.5">school (Esc.)</th>
                 <th className="px-3 py-2.5">Predicción</th>
                 <th className="px-3 py-2.5">P(Bajo)</th>
                 <th className="px-3 py-2.5">P(Medio)</th>
@@ -139,9 +134,11 @@ export function FairnessAuditView({ data }: FairnessAuditViewProps) {
                   <td className="font-mono-num px-3 py-2">{fn.failures}</td>
                   <td className="font-mono-num px-3 py-2">{fn.studytime}</td>
                   <td className="font-mono-num px-3 py-2 font-semibold">
-                    {fn.sex}
+                    {formatGroupValue(fn.sex)}
                   </td>
-                  <td className="font-mono-num px-3 py-2">{fn.school}</td>
+                  <td className="font-mono-num px-3 py-2">
+                    {formatGroupValue(fn.school)}
+                  </td>
                   <td className="px-3 py-2">
                     <span className="rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">
                       {fn.predicho_nivel}

@@ -15,7 +15,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { CLASS_ORDER, LEVEL_STYLES } from "../constants";
+import { CLASS_ORDER, LEVEL_STYLES, formatFeature } from "../constants";
 import type { DashboardData } from "../types";
 
 interface OverviewViewProps {
@@ -247,7 +247,7 @@ export function OverviewView({ data }: OverviewViewProps) {
               key={feat}
               className="font-mono-num rounded bg-blue-50 px-2 py-0.5 text-[#1E3A5F]"
             >
-              {feat}
+              {formatFeature(feat)}
             </span>
           ))}
         </div>

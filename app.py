@@ -40,38 +40,106 @@ st.set_page_config(
 )
 
 FIELD_LABELS_ES = {
-    "school": "Institución (school)",
-    "sex": "Sexo (sex)",
-    "age": "Edad (age)",
-    "address": "Zona de residencia (address)",
-    "famsize": "Tamaño familiar (famsize)",
-    "Pstatus": "Convivencia parental (Pstatus)",
-    "Medu": "Educación de la madre (0-4)",
-    "Fedu": "Educación del padre (0-4)",
-    "Mjob": "Ocupación de la madre (Mjob)",
-    "Fjob": "Ocupación del padre (Fjob)",
-    "reason": "Motivo de elección escolar (reason)",
-    "guardian": "Tutor legal (guardian)",
-    "traveltime": "Tiempo de traslado (1-4)",
-    "studytime": "Horas de estudio semanal (1=<2h, 2=2-5h, 3=5-10h, 4=>10h)",
-    "failures": "Reprobaciones previas (0-4)",
-    "schoolsup": "Apoyo educativo escolar (schoolsup)",
-    "famsup": "Apoyo educativo familiar (famsup)",
-    "paid": "Clases particulares pagadas (paid)",
-    "activities": "Actividades extracurriculares (activities)",
-    "nursery": "Asistió a educación inicial (nursery)",
-    "higher": "Aspira a educación superior (higher)",
-    "internet": "Acceso a internet en casa (internet)",
-    "romantic": "Relación sentimental (romantic)",
-    "famrel": "Calidad relación familiar (1-5)",
-    "freetime": "Tiempo libre tras clases (1-5)",
-    "goout": "Salidas con amigos (1-5)",
-    "Dalc": "Consumo alcohol entre semana (1-5)",
-    "Walc": "Consumo alcohol fin de semana (1-5)",
-    "health": "Estado de salud actual (1-5)",
-    "absences": "Número de ausencias (0-93)",
-    "G1": "Nota primer periodo G1 (0-20)",
-    "G2": "Nota segundo periodo G2 (0-20)",
+    "school": "school (Institución educativa)",
+    "sex": "sex (Sexo)",
+    "age": "age (Edad del estudiante)",
+    "address": "address (Zona de residencia)",
+    "famsize": "famsize (Tamaño familiar)",
+    "Pstatus": "Pstatus (Convivencia parental)",
+    "Medu": "Medu (Educación de la madre, 0-4)",
+    "Fedu": "Fedu (Educación del padre, 0-4)",
+    "Mjob": "Mjob (Ocupación de la madre)",
+    "Fjob": "Fjob (Ocupación del padre)",
+    "reason": "reason (Motivo de elección escolar)",
+    "guardian": "guardian (Tutor legal)",
+    "traveltime": "traveltime (Tiempo de traslado, 1-4)",
+    "studytime": "studytime (Horas de estudio semanal)",
+    "failures": "failures (Reprobaciones previas, 0-4)",
+    "schoolsup": "schoolsup (Apoyo educativo escolar)",
+    "famsup": "famsup (Apoyo educativo familiar)",
+    "paid": "paid (Clases particulares pagadas)",
+    "activities": "activities (Actividades extracurriculares)",
+    "nursery": "nursery (Asistió a educación inicial)",
+    "higher": "higher (Aspira a educación superior)",
+    "internet": "internet (Acceso a internet en casa)",
+    "romantic": "romantic (Relación sentimental)",
+    "famrel": "famrel (Calidad relación familiar, 1-5)",
+    "freetime": "freetime (Tiempo libre tras clases, 1-5)",
+    "goout": "goout (Salidas con amigos, 1-5)",
+    "Dalc": "Dalc (Consumo alcohol entre semana, 1-5)",
+    "Walc": "Walc (Consumo alcohol fin de semana, 1-5)",
+    "health": "health (Estado de salud actual, 1-5)",
+    "absences": "absences (Número de ausencias, 0-93)",
+    "G1": "G1 (Nota primer periodo, 0-20)",
+    "G2": "G2 (Nota segundo periodo, 0-20)",
+}
+
+OPTION_LABELS_ES: dict[str, dict[object, str]] = {
+    "school": {"GP": "GP (Gabriel Pereira)", "MS": "MS (Mousinho da Silveira)"},
+    "sex": {"F": "F (Femenino)", "M": "M (Masculino)"},
+    "address": {"U": "U (Urbana)", "R": "R (Rural)"},
+    "famsize": {"GT3": "GT3 (Más de 3 integrantes)", "LE3": "LE3 (3 o menos integrantes)"},
+    "Pstatus": {"T": "T (Padres conviven)", "A": "A (Padres separados)"},
+    "Mjob": {
+        "at_home": "at_home (En casa)",
+        "health": "health (Salud)",
+        "other": "other (Otro)",
+        "services": "services (Servicios públicos)",
+        "teacher": "teacher (Docencia)",
+    },
+    "Fjob": {
+        "at_home": "at_home (En casa)",
+        "health": "health (Salud)",
+        "other": "other (Otro)",
+        "services": "services (Servicios públicos)",
+        "teacher": "teacher (Docencia)",
+    },
+    "reason": {
+        "course": "course (Preferencia de curso)",
+        "home": "home (Cercanía al hogar)",
+        "reputation": "reputation (Reputación)",
+        "other": "other (Otro)",
+    },
+    "guardian": {
+        "mother": "mother (Madre)",
+        "father": "father (Padre)",
+        "other": "other (Otro tutor)",
+    },
+    "yes_no": {"no": "no (No)", "yes": "yes (Sí)"},
+    "studytime": {
+        1: "1 (< 2 horas/sem)",
+        2: "2 (2 a 5 horas/sem)",
+        3: "3 (5 a 10 horas/sem)",
+        4: "4 (> 10 horas/sem)",
+    },
+    "traveltime": {
+        1: "1 (< 15 min)",
+        2: "2 (15 a 30 min)",
+        3: "3 (30 min a 1 h)",
+        4: "4 (> 1 hora)",
+    },
+    "edu": {
+        0: "0 (Sin estudios)",
+        1: "1 (Primaria)",
+        2: "2 (5.º a 9.º grado)",
+        3: "3 (Secundaria)",
+        4: "4 (Educación superior)",
+    },
+}
+
+SENSITIVE_ATTR_LABELS_ES = {
+    "sex": "sex (Sexo)",
+    "school": "school (Institución)",
+    "address": "address (Zona de residencia)",
+}
+
+SUBGROUP_VALUE_LABELS_ES = {
+    "F": "F (Femenino)",
+    "M": "M (Masculino)",
+    "GP": "GP (Gabriel Pereira)",
+    "MS": "MS (Mousinho da Silveira)",
+    "R": "R (Rural)",
+    "U": "U (Urbana)",
 }
 
 PRESET_PROFILES = {
@@ -229,26 +297,31 @@ def main() -> None:
                     FIELD_LABELS_ES["studytime"],
                     [1, 2, 3, 4],
                     index=[1, 2, 3, 4].index(int(base["studytime"])),
+                    format_func=lambda v: OPTION_LABELS_ES["studytime"].get(v, str(v)),
                 )
                 schoolsup = st.selectbox(
                     FIELD_LABELS_ES["schoolsup"],
                     CATEGORICAL_OPTIONS["schoolsup"],
                     index=CATEGORICAL_OPTIONS["schoolsup"].index(base["schoolsup"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 paid = st.selectbox(
                     FIELD_LABELS_ES["paid"],
                     CATEGORICAL_OPTIONS["paid"],
                     index=CATEGORICAL_OPTIONS["paid"].index(base["paid"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 higher = st.selectbox(
                     FIELD_LABELS_ES["higher"],
                     CATEGORICAL_OPTIONS["higher"],
                     index=CATEGORICAL_OPTIONS["higher"].index(base["higher"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 activities = st.selectbox(
                     FIELD_LABELS_ES["activities"],
                     CATEGORICAL_OPTIONS["activities"],
                     index=CATEGORICAL_OPTIONS["activities"].index(base["activities"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
 
             with col2:
@@ -263,48 +336,67 @@ def main() -> None:
                     FIELD_LABELS_ES["school"],
                     CATEGORICAL_OPTIONS["school"],
                     index=CATEGORICAL_OPTIONS["school"].index(base["school"]),
+                    format_func=lambda v: OPTION_LABELS_ES["school"].get(v, str(v)),
                 )
                 sex = st.selectbox(
                     FIELD_LABELS_ES["sex"],
                     CATEGORICAL_OPTIONS["sex"],
                     index=CATEGORICAL_OPTIONS["sex"].index(base["sex"]),
+                    format_func=lambda v: OPTION_LABELS_ES["sex"].get(v, str(v)),
                 )
                 address = st.selectbox(
                     FIELD_LABELS_ES["address"],
                     CATEGORICAL_OPTIONS["address"],
                     index=CATEGORICAL_OPTIONS["address"].index(base["address"]),
+                    format_func=lambda v: OPTION_LABELS_ES["address"].get(v, str(v)),
                 )
                 famsize = st.selectbox(
                     FIELD_LABELS_ES["famsize"],
                     CATEGORICAL_OPTIONS["famsize"],
                     index=CATEGORICAL_OPTIONS["famsize"].index(base["famsize"]),
+                    format_func=lambda v: OPTION_LABELS_ES["famsize"].get(v, str(v)),
                 )
                 pstatus = st.selectbox(
                     FIELD_LABELS_ES["Pstatus"],
                     CATEGORICAL_OPTIONS["Pstatus"],
                     index=CATEGORICAL_OPTIONS["Pstatus"].index(base["Pstatus"]),
+                    format_func=lambda v: OPTION_LABELS_ES["Pstatus"].get(v, str(v)),
                 )
                 guardian = st.selectbox(
                     FIELD_LABELS_ES["guardian"],
                     CATEGORICAL_OPTIONS["guardian"],
                     index=CATEGORICAL_OPTIONS["guardian"].index(base["guardian"]),
+                    format_func=lambda v: OPTION_LABELS_ES["guardian"].get(v, str(v)),
                 )
                 reason = st.selectbox(
                     FIELD_LABELS_ES["reason"],
                     CATEGORICAL_OPTIONS["reason"],
                     index=CATEGORICAL_OPTIONS["reason"].index(base["reason"]),
+                    format_func=lambda v: OPTION_LABELS_ES["reason"].get(v, str(v)),
                 )
-                medu = st.selectbox(FIELD_LABELS_ES["Medu"], [0, 1, 2, 3, 4], index=int(base["Medu"]))
-                fedu = st.selectbox(FIELD_LABELS_ES["Fedu"], [0, 1, 2, 3, 4], index=int(base["Fedu"]))
+                medu = st.selectbox(
+                    FIELD_LABELS_ES["Medu"],
+                    [0, 1, 2, 3, 4],
+                    index=int(base["Medu"]),
+                    format_func=lambda v: OPTION_LABELS_ES["edu"].get(v, str(v)),
+                )
+                fedu = st.selectbox(
+                    FIELD_LABELS_ES["Fedu"],
+                    [0, 1, 2, 3, 4],
+                    index=int(base["Fedu"]),
+                    format_func=lambda v: OPTION_LABELS_ES["edu"].get(v, str(v)),
+                )
                 mjob = st.selectbox(
                     FIELD_LABELS_ES["Mjob"],
                     CATEGORICAL_OPTIONS["Mjob"],
                     index=CATEGORICAL_OPTIONS["Mjob"].index(base["Mjob"]),
+                    format_func=lambda v: OPTION_LABELS_ES["Mjob"].get(v, str(v)),
                 )
                 fjob = st.selectbox(
                     FIELD_LABELS_ES["Fjob"],
                     CATEGORICAL_OPTIONS["Fjob"],
                     index=CATEGORICAL_OPTIONS["Fjob"].index(base["Fjob"]),
+                    format_func=lambda v: OPTION_LABELS_ES["Fjob"].get(v, str(v)),
                 )
 
             with col3:
@@ -313,26 +405,31 @@ def main() -> None:
                     FIELD_LABELS_ES["traveltime"],
                     [1, 2, 3, 4],
                     index=[1, 2, 3, 4].index(int(base["traveltime"])),
+                    format_func=lambda v: OPTION_LABELS_ES["traveltime"].get(v, str(v)),
                 )
                 famsup = st.selectbox(
                     FIELD_LABELS_ES["famsup"],
                     CATEGORICAL_OPTIONS["famsup"],
                     index=CATEGORICAL_OPTIONS["famsup"].index(base["famsup"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 nursery = st.selectbox(
                     FIELD_LABELS_ES["nursery"],
                     CATEGORICAL_OPTIONS["nursery"],
                     index=CATEGORICAL_OPTIONS["nursery"].index(base["nursery"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 internet = st.selectbox(
                     FIELD_LABELS_ES["internet"],
                     CATEGORICAL_OPTIONS["internet"],
                     index=CATEGORICAL_OPTIONS["internet"].index(base["internet"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 romantic = st.selectbox(
                     FIELD_LABELS_ES["romantic"],
                     CATEGORICAL_OPTIONS["romantic"],
                     index=CATEGORICAL_OPTIONS["romantic"].index(base["romantic"]),
+                    format_func=lambda v: OPTION_LABELS_ES["yes_no"].get(v, str(v)),
                 )
                 famrel = st.slider(FIELD_LABELS_ES["famrel"], 1, 5, int(base["famrel"]))
                 freetime = st.slider(FIELD_LABELS_ES["freetime"], 1, 5, int(base["freetime"]))
@@ -408,15 +505,18 @@ def main() -> None:
         if batch_df is not None:
             scored_df = predict_batch(batch_df, model=model, log_event=True)
             drift_report = detect_batch_drift(batch_df)
+            drifted_labels = [
+                FIELD_LABELS_ES.get(f, f) for f in drift_report.get("drifted_features", [])
+            ]
             if drift_report["status"] == "DRIFT_DETECTED":
                 st.error(
                     f"**Alerta de Data Drift ({drift_report['status']}):** {drift_report['recommendation']} "
-                    f"Variables afectadas: {', '.join(drift_report['drifted_features'])}"
+                    f"Variables afectadas: {', '.join(drifted_labels)}"
                 )
             elif drift_report["status"] == "WARNING":
                 st.warning(
                     f"**Advertencia de Data Drift:** {drift_report['recommendation']} "
-                    f"Variables afectadas: {', '.join(drift_report['drifted_features'])}"
+                    f"Variables afectadas: {', '.join(drifted_labels)}"
                 )
             elif drift_report["status"] == "OK":
                 st.success(f"**Monitoreo de Data Drift (OK):** {drift_report['recommendation']}")
@@ -540,13 +640,14 @@ def main() -> None:
 
             st.markdown("### Desempeño desagregado por atributos sensibles (Fairness)")
             for attr, info in fairness_report.get("subgroups", {}).items():
+                attr_label = SENSITIVE_ATTR_LABELS_ES.get(attr, attr)
                 st.markdown(
-                    f"**Atributo `{attr}`** — Brecha máxima en Recall(Bajo): "
+                    f"**Atributo `{attr_label}`** — Brecha máxima en Recall(Bajo): "
                     f"`{info.get('max_recall_bajo_gap', 0):.4f}` "
                     f"({'Alerta' if info.get('fairness_alert') else 'Dentro de umbral'})"
                 )
                 grp_rows = [
-                    {"subgrupo": grp, **vals}
+                    {"subgrupo": SUBGROUP_VALUE_LABELS_ES.get(grp, grp), **vals}
                     for grp, vals in info.get("groups", {}).items()
                 ]
                 st.dataframe(pd.DataFrame(grp_rows), use_container_width=True)
@@ -557,7 +658,16 @@ def main() -> None:
             )
             fn_list = fairness_report.get("false_negatives_bajo", [])
             if fn_list:
-                st.dataframe(pd.DataFrame(fn_list), use_container_width=True)
+                fn_df = pd.DataFrame(fn_list)
+                if "sex" in fn_df.columns:
+                    fn_df["sex"] = fn_df["sex"].map(
+                        lambda v: SUBGROUP_VALUE_LABELS_ES.get(v, v)
+                    )
+                if "school" in fn_df.columns:
+                    fn_df["school"] = fn_df["school"].map(
+                        lambda v: SUBGROUP_VALUE_LABELS_ES.get(v, v)
+                    )
+                st.dataframe(fn_df, use_container_width=True)
         else:
             st.info("Ejecute `python -m src.train` para generar la auditoría de equidad y errores.")
 

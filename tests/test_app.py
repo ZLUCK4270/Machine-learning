@@ -73,7 +73,7 @@ class _FakeStreamlit:
     def form(self, key):
         return nullcontext()
 
-    def selectbox(self, label, options, index=0):
+    def selectbox(self, label, options, index=0, format_func=None):
         if self.preset and "ejemplo" in label.lower():
             return self.preset
         return options[index]

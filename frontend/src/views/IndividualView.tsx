@@ -131,7 +131,7 @@ export function IndividualView() {
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Nota G1 (0-20)</span>
+                <span className="font-medium text-slate-700">G1 (Nota 1.º periodo, 0-20)</span>
                 <input
                   type="number"
                   min={0}
@@ -143,7 +143,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Nota G2 (0-20)</span>
+                <span className="font-medium text-slate-700">G2 (Nota 2.º periodo, 0-20)</span>
                 <input
                   type="number"
                   min={0}
@@ -155,7 +155,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Reprobaciones (0-4)</span>
+                <span className="font-medium text-slate-700">failures (Reprobaciones, 0-4)</span>
                 <input
                   type="number"
                   min={0}
@@ -167,7 +167,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Ausencias (0-93)</span>
+                <span className="font-medium text-slate-700">absences (Ausencias, 0-93)</span>
                 <input
                   type="number"
                   min={0}
@@ -180,16 +180,21 @@ export function IndividualView() {
 
               <label className="col-span-2 space-y-1">
                 <span className="font-medium text-slate-700">
-                  Estudio semanal (1=&lt;2h, 2=2-5h, 3=5-10h, 4=&gt;10h)
+                  studytime (Horas de estudio semanal)
                 </span>
                 <select
                   value={form.studytime}
                   onChange={(e) => updateField("studytime", Number(e.target.value))}
                   className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-sm"
                 >
-                  {[1, 2, 3, 4].map((v) => (
+                  {[
+                    [1, "1 (< 2 horas/sem)"],
+                    [2, "2 (2 a 5 horas/sem)"],
+                    [3, "3 (5 a 10 horas/sem)"],
+                    [4, "4 (> 10 horas/sem)"],
+                  ].map(([v, txt]) => (
                     <option key={v} value={v}>
-                      Nivel {v}
+                      {txt}
                     </option>
                   ))}
                 </select>
@@ -197,10 +202,10 @@ export function IndividualView() {
 
               {(
                 [
-                  ["schoolsup", "Apoyo escolar"],
-                  ["paid", "Clases particulares"],
-                  ["higher", "Aspira a superior"],
-                  ["activities", "Extracurriculares"],
+                  ["schoolsup", "schoolsup (Apoyo escolar)"],
+                  ["paid", "paid (Clases pagadas)"],
+                  ["higher", "higher (Educ. superior)"],
+                  ["activities", "activities (Extracurriculares)"],
                 ] as const
               ).map(([field, label]) => (
                 <label key={field} className="space-y-1">
@@ -228,7 +233,7 @@ export function IndividualView() {
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Edad (15-22)</span>
+                <span className="font-medium text-slate-700">age (Edad, 15-22)</span>
                 <input
                   type="number"
                   min={15}
@@ -240,7 +245,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Escuela</span>
+                <span className="font-medium text-slate-700">school (Escuela)</span>
                 <select
                   value={form.school}
                   onChange={(e) => updateField("school", e.target.value)}
@@ -255,7 +260,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Sexo</span>
+                <span className="font-medium text-slate-700">sex (Sexo)</span>
                 <select
                   value={form.sex}
                   onChange={(e) => updateField("sex", e.target.value)}
@@ -270,7 +275,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Zona</span>
+                <span className="font-medium text-slate-700">address (Zona)</span>
                 <select
                   value={form.address}
                   onChange={(e) => updateField("address", e.target.value)}
@@ -285,7 +290,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Tamaño hogar</span>
+                <span className="font-medium text-slate-700">famsize (Tamaño hogar)</span>
                 <select
                   value={form.famsize}
                   onChange={(e) => updateField("famsize", e.target.value)}
@@ -300,7 +305,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Convivencia</span>
+                <span className="font-medium text-slate-700">Pstatus (Convivencia)</span>
                 <select
                   value={form.Pstatus}
                   onChange={(e) => updateField("Pstatus", e.target.value)}
@@ -315,37 +320,49 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Educ. Madre (0-4)</span>
+                <span className="font-medium text-slate-700">Medu (Educ. madre)</span>
                 <select
                   value={form.Medu}
                   onChange={(e) => updateField("Medu", Number(e.target.value))}
                   className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-sm"
                 >
-                  {[0, 1, 2, 3, 4].map((v) => (
+                  {[
+                    [0, "0 (Sin estudios)"],
+                    [1, "1 (Primaria)"],
+                    [2, "2 (5.º a 9.º grado)"],
+                    [3, "3 (Secundaria)"],
+                    [4, "4 (Superior)"],
+                  ].map(([v, txt]) => (
                     <option key={v} value={v}>
-                      {v}
+                      {txt}
                     </option>
                   ))}
                 </select>
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Educ. Padre (0-4)</span>
+                <span className="font-medium text-slate-700">Fedu (Educ. padre)</span>
                 <select
                   value={form.Fedu}
                   onChange={(e) => updateField("Fedu", Number(e.target.value))}
                   className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-sm"
                 >
-                  {[0, 1, 2, 3, 4].map((v) => (
+                  {[
+                    [0, "0 (Sin estudios)"],
+                    [1, "1 (Primaria)"],
+                    [2, "2 (5.º a 9.º grado)"],
+                    [3, "3 (Secundaria)"],
+                    [4, "4 (Superior)"],
+                  ].map(([v, txt]) => (
                     <option key={v} value={v}>
-                      {v}
+                      {txt}
                     </option>
                   ))}
                 </select>
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Ocup. Madre</span>
+                <span className="font-medium text-slate-700">Mjob (Ocup. madre)</span>
                 <select
                   value={form.Mjob}
                   onChange={(e) => updateField("Mjob", e.target.value)}
@@ -360,7 +377,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Ocup. Padre</span>
+                <span className="font-medium text-slate-700">Fjob (Ocup. padre)</span>
                 <select
                   value={form.Fjob}
                   onChange={(e) => updateField("Fjob", e.target.value)}
@@ -375,7 +392,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Tutor legal</span>
+                <span className="font-medium text-slate-700">guardian (Tutor legal)</span>
                 <select
                   value={form.guardian}
                   onChange={(e) => updateField("guardian", e.target.value)}
@@ -390,7 +407,7 @@ export function IndividualView() {
               </label>
 
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Motivo escuela</span>
+                <span className="font-medium text-slate-700">reason (Motivo)</span>
                 <select
                   value={form.reason}
                   onChange={(e) => updateField("reason", e.target.value)}
@@ -413,15 +430,20 @@ export function IndividualView() {
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <label className="space-y-1">
-                <span className="font-medium text-slate-700">Traslado (1-4)</span>
+                <span className="font-medium text-slate-700">traveltime (Traslado)</span>
                 <select
                   value={form.traveltime}
                   onChange={(e) => updateField("traveltime", Number(e.target.value))}
                   className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-sm"
                 >
-                  {[1, 2, 3, 4].map((v) => (
+                  {[
+                    [1, "1 (< 15 min)"],
+                    [2, "2 (15 a 30 min)"],
+                    [3, "3 (30 min a 1 h)"],
+                    [4, "4 (> 1 hora)"],
+                  ].map(([v, txt]) => (
                     <option key={v} value={v}>
-                      {v}
+                      {txt}
                     </option>
                   ))}
                 </select>
@@ -429,10 +451,10 @@ export function IndividualView() {
 
               {(
                 [
-                  ["famsup", "Apoyo familiar"],
-                  ["nursery", "Educación inicial"],
-                  ["internet", "Internet en casa"],
-                  ["romantic", "Relación pareja"],
+                  ["famsup", "famsup (Apoyo familiar)"],
+                  ["nursery", "nursery (Educ. inicial)"],
+                  ["internet", "internet (Internet en casa)"],
+                  ["romantic", "romantic (Relación pareja)"],
                 ] as const
               ).map(([field, label]) => (
                 <label key={field} className="space-y-1">
@@ -453,12 +475,12 @@ export function IndividualView() {
 
               {(
                 [
-                  ["famrel", "Relación familiar"],
-                  ["freetime", "Tiempo libre"],
-                  ["goout", "Salidas con amigos"],
-                  ["Dalc", "Alcohol semanal"],
-                  ["Walc", "Alcohol fin semana"],
-                  ["health", "Estado de salud"],
+                  ["famrel", "famrel (Relación familiar)"],
+                  ["freetime", "freetime (Tiempo libre)"],
+                  ["goout", "goout (Salidas)"],
+                  ["Dalc", "Dalc (Alcohol semana)"],
+                  ["Walc", "Walc (Alcohol fin sem.)"],
+                  ["health", "health (Salud actual)"],
                 ] as const
               ).map(([field, label]) => (
                 <label key={field} className="space-y-1">

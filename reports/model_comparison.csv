@@ -1,0 +1,6 @@
+modelo,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,recall_bajo,f1_bajo,roc_auc_ovr,pr_auc_bajo,brier_bajo,pedagogical_cost,cv_accuracy_mean,cv_f1_macro_mean,selection_score,seleccionado
+Árbol de Decisión,0.8,0.8019,0.7718,0.7827,0.7983,0.75,0.75,0.8915,0.7794,0.0637,30.0,0.8169,0.8083,0.7747,True
+HistGradientBoosting,0.8308,0.8223,0.7941,0.8062,0.8302,0.7,0.7179,0.931,0.8207,0.0628,35.0,0.8362,0.822,0.7739,False
+Random Forest,0.8154,0.8185,0.7731,0.7885,0.8147,0.7,0.7,0.9176,0.8111,0.0633,36.0,0.8516,0.8424,0.7629,False
+Regresión Logística,0.8,0.7784,0.7753,0.7768,0.7999,0.7,0.7,0.9186,0.8007,0.0754,36.0,0.84,0.8262,0.7546,False
+K-Nearest Neighbors (KNN),0.7077,0.7638,0.5684,0.5935,0.6778,0.2,0.32,0.8298,0.7,0.0874,81.0,0.7707,0.6693,0.4786,False

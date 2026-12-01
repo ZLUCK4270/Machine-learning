@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-01T04:06:04.088843+00:00", "mode": "batch", "n_records": 130, "predicted_counts": {"Bajo": 20, "Medio": 79, "Alto": 31}, "model_name": "DecisionTreeClassifier"}

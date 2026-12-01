@@ -1,0 +1,584 @@
+{
+  "audit": {
+    "rows": 649,
+    "columns": 34,
+    "total_nulls": 0,
+    "nulls_by_column": {
+      "school": 0,
+      "sex": 0,
+      "age": 0,
+      "address": 0,
+      "famsize": 0,
+      "Pstatus": 0,
+      "Medu": 0,
+      "Fedu": 0,
+      "Mjob": 0,
+      "Fjob": 0,
+      "reason": 0,
+      "guardian": 0,
+      "traveltime": 0,
+      "studytime": 0,
+      "failures": 0,
+      "schoolsup": 0,
+      "famsup": 0,
+      "paid": 0,
+      "activities": 0,
+      "nursery": 0,
+      "higher": 0,
+      "internet": 0,
+      "romantic": 0,
+      "famrel": 0,
+      "freetime": 0,
+      "goout": 0,
+      "Dalc": 0,
+      "Walc": 0,
+      "health": 0,
+      "absences": 0,
+      "G1": 0,
+      "G2": 0,
+      "G3": 0,
+      "nivel_rendimiento": 0
+    },
+    "duplicate_rows": 0,
+    "target_counts": {
+      "Bajo": 100,
+      "Medio": 355,
+      "Alto": 194
+    },
+    "target_percentages": {
+      "Bajo": 15.41,
+      "Medio": 54.7,
+      "Alto": 29.89
+    },
+    "g3_stats": {
+      "min": 0.0,
+      "max": 19.0,
+      "mean": 11.91,
+      "median": 12.0,
+      "std": 3.23
+    }
+  },
+  "group_means_by_level": {
+    "Bajo": {
+      "G1": 7.78,
+      "G2": 7.53,
+      "G3": 6.89,
+      "absences": 4.61,
+      "failures": 0.75,
+      "studytime": 1.61,
+      "Dalc": 1.77,
+      "Walc": 2.63
+    },
+    "Medio": {
+      "G1": 10.86,
+      "G2": 10.97,
+      "G3": 11.39,
+      "absences": 3.72,
+      "failures": 0.19,
+      "studytime": 1.89,
+      "Dalc": 1.54,
+      "Walc": 2.32
+    },
+    "Alto": {
+      "G1": 14.24,
+      "G2": 14.75,
+      "G3": 15.43,
+      "absences": 3.05,
+      "failures": 0.02,
+      "studytime": 2.18,
+      "Dalc": 1.29,
+      "Walc": 2.03
+    }
+  },
+  "numeric_correlations_with_g3": {
+    "G2": 0.919,
+    "G1": 0.826,
+    "failures": -0.393,
+    "studytime": 0.25,
+    "Medu": 0.24,
+    "Fedu": 0.212,
+    "Dalc": -0.205,
+    "Walc": -0.177,
+    "traveltime": -0.127,
+    "freetime": -0.123,
+    "age": -0.107,
+    "health": -0.099,
+    "absences": -0.091,
+    "goout": -0.088,
+    "famrel": 0.063
+  },
+  "outlier_analysis": {
+    "iqr_by_column": {
+      "absences": {
+        "q1": 0.0,
+        "q3": 6.0,
+        "iqr": 6.0,
+        "lower_bound": -9.0,
+        "upper_bound": 15.0,
+        "outlier_count": 21,
+        "outlier_pct": 3.24
+      },
+      "G1": {
+        "q1": 10.0,
+        "q3": 13.0,
+        "iqr": 3.0,
+        "lower_bound": 5.5,
+        "upper_bound": 17.5,
+        "outlier_count": 16,
+        "outlier_pct": 2.47
+      },
+      "G2": {
+        "q1": 10.0,
+        "q3": 13.0,
+        "iqr": 3.0,
+        "lower_bound": 5.5,
+        "upper_bound": 17.5,
+        "outlier_count": 25,
+        "outlier_pct": 3.85
+      },
+      "G3": {
+        "q1": 10.0,
+        "q3": 14.0,
+        "iqr": 4.0,
+        "lower_bound": 4.0,
+        "upper_bound": 20.0,
+        "outlier_count": 16,
+        "outlier_pct": 2.47
+      },
+      "age": {
+        "q1": 16.0,
+        "q3": 18.0,
+        "iqr": 2.0,
+        "lower_bound": 13.0,
+        "upper_bound": 21.0,
+        "outlier_count": 1,
+        "outlier_pct": 0.15
+      }
+    },
+    "g3_zero_count": 15,
+    "g3_zero_pct": 2.31
+  },
+  "categorical_chi2_tests": [
+    {
+      "variable": "higher",
+      "chi2": 73.778,
+      "p_value": 0.0,
+      "dof": 2,
+      "cramers_v": 0.3372,
+      "significant_005": true
+    },
+    {
+      "variable": "school",
+      "chi2": 59.486,
+      "p_value": 0.0,
+      "dof": 2,
+      "cramers_v": 0.3028,
+      "significant_005": true
+    },
+    {
+      "variable": "schoolsup",
+      "chi2": 20.414,
+      "p_value": 3.7e-05,
+      "dof": 2,
+      "cramers_v": 0.1774,
+      "significant_005": true
+    },
+    {
+      "variable": "Mjob",
+      "chi2": 31.783,
+      "p_value": 0.000102,
+      "dof": 8,
+      "cramers_v": 0.1565,
+      "significant_005": true
+    },
+    {
+      "variable": "address",
+      "chi2": 14.233,
+      "p_value": 0.000812,
+      "dof": 2,
+      "cramers_v": 0.1481,
+      "significant_005": true
+    },
+    {
+      "variable": "internet",
+      "chi2": 13.866,
+      "p_value": 0.000975,
+      "dof": 2,
+      "cramers_v": 0.1462,
+      "significant_005": true
+    },
+    {
+      "variable": "sex",
+      "chi2": 8.2,
+      "p_value": 0.016572,
+      "dof": 2,
+      "cramers_v": 0.1124,
+      "significant_005": true
+    },
+    {
+      "variable": "Fjob",
+      "chi2": 13.746,
+      "p_value": 0.088619,
+      "dof": 8,
+      "cramers_v": 0.1029,
+      "significant_005": false
+    },
+    {
+      "variable": "paid",
+      "chi2": 6.3,
+      "p_value": 0.042855,
+      "dof": 2,
+      "cramers_v": 0.0985,
+      "significant_005": true
+    },
+    {
+      "variable": "activities",
+      "chi2": 3.969,
+      "p_value": 0.137449,
+      "dof": 2,
+      "cramers_v": 0.0782,
+      "significant_005": false
+    },
+    {
+      "variable": "famsup",
+      "chi2": 1.344,
+      "p_value": 0.510709,
+      "dof": 2,
+      "cramers_v": 0.0455,
+      "significant_005": false
+    }
+  ],
+  "sensitive_group_distributions": {
+    "sex": {
+      "F": {
+        "Bajo": 13.05,
+        "Medio": 53.26,
+        "Alto": 33.68
+      },
+      "M": {
+        "Bajo": 18.8,
+        "Medio": 56.77,
+        "Alto": 24.44
+      }
+    },
+    "school": {
+      "GP": {
+        "Bajo": 7.57,
+        "Medio": 57.92,
+        "Alto": 34.52
+      },
+      "MS": {
+        "Bajo": 30.09,
+        "Medio": 48.67,
+        "Alto": 21.24
+      }
+    },
+    "address": {
+      "R": {
+        "Bajo": 22.34,
+        "Medio": 55.33,
+        "Alto": 22.34
+      },
+      "U": {
+        "Bajo": 12.39,
+        "Medio": 54.42,
+        "Alto": 33.19
+      }
+    }
+  },
+  "figures": [
+    "C:\\Users\\LUCIANO\\Downloads\\ENTREGABLE_ML\\reports\\figures\\01_distribucion_nivel_rendimiento.png",
+    "C:\\Users\\LUCIANO\\Downloads\\ENTREGABLE_ML\\reports\\figures\\02_notas_parciales_vs_rendimiento.png",
+    "C:\\Users\\LUCIANO\\Downloads\\ENTREGABLE_ML\\reports\\figures\\03_factores_comportamiento.png",
+    "C:\\Users\\LUCIANO\\Downloads\\ENTREGABLE_ML\\reports\\figures\\04_correlacion_numericas.png"
+  ],
+  "secondary_dataset_mat_eda": {
+    "audit": {
+      "rows": 395,
+      "columns": 34,
+      "total_nulls": 0,
+      "nulls_by_column": {
+        "school": 0,
+        "sex": 0,
+        "age": 0,
+        "address": 0,
+        "famsize": 0,
+        "Pstatus": 0,
+        "Medu": 0,
+        "Fedu": 0,
+        "Mjob": 0,
+        "Fjob": 0,
+        "reason": 0,
+        "guardian": 0,
+        "traveltime": 0,
+        "studytime": 0,
+        "failures": 0,
+        "schoolsup": 0,
+        "famsup": 0,
+        "paid": 0,
+        "activities": 0,
+        "nursery": 0,
+        "higher": 0,
+        "internet": 0,
+        "romantic": 0,
+        "famrel": 0,
+        "freetime": 0,
+        "goout": 0,
+        "Dalc": 0,
+        "Walc": 0,
+        "health": 0,
+        "absences": 0,
+        "G1": 0,
+        "G2": 0,
+        "G3": 0,
+        "nivel_rendimiento": 0
+      },
+      "duplicate_rows": 0,
+      "target_counts": {
+        "Bajo": 130,
+        "Medio": 165,
+        "Alto": 100
+      },
+      "target_percentages": {
+        "Bajo": 32.91,
+        "Medio": 41.77,
+        "Alto": 25.32
+      },
+      "g3_stats": {
+        "min": 0.0,
+        "max": 20.0,
+        "mean": 10.42,
+        "median": 11.0,
+        "std": 4.58
+      }
+    },
+    "group_means_by_level": {
+      "Bajo": {
+        "G1": 7.76,
+        "G2": 6.82,
+        "G3": 5.38,
+        "absences": 6.76,
+        "failures": 0.69,
+        "studytime": 1.95,
+        "Dalc": 1.55,
+        "Walc": 2.35
+      },
+      "Medio": {
+        "G1": 10.95,
+        "G2": 11.04,
+        "G3": 11.22,
+        "absences": 6.05,
+        "failures": 0.23,
+        "studytime": 2.0,
+        "Dalc": 1.59,
+        "Walc": 2.47
+      },
+      "Alto": {
+        "G1": 14.93,
+        "G2": 15.23,
+        "G3": 15.62,
+        "absences": 3.78,
+        "failures": 0.04,
+        "studytime": 2.21,
+        "Dalc": 1.21,
+        "Walc": 1.92
+      }
+    },
+    "numeric_correlations_with_g3": {
+      "G2": 0.905,
+      "G1": 0.801,
+      "failures": -0.36,
+      "Medu": 0.217,
+      "age": -0.162,
+      "Fedu": 0.152,
+      "goout": -0.133,
+      "traveltime": -0.117,
+      "studytime": 0.098,
+      "health": -0.061,
+      "Dalc": -0.055,
+      "Walc": -0.052,
+      "famrel": 0.051,
+      "absences": 0.034,
+      "freetime": 0.011
+    },
+    "outlier_analysis": {
+      "iqr_by_column": {
+        "absences": {
+          "q1": 0.0,
+          "q3": 8.0,
+          "iqr": 8.0,
+          "lower_bound": -12.0,
+          "upper_bound": 20.0,
+          "outlier_count": 15,
+          "outlier_pct": 3.8
+        },
+        "G1": {
+          "q1": 8.0,
+          "q3": 13.0,
+          "iqr": 5.0,
+          "lower_bound": 0.5,
+          "upper_bound": 20.5,
+          "outlier_count": 0,
+          "outlier_pct": 0.0
+        },
+        "G2": {
+          "q1": 9.0,
+          "q3": 13.0,
+          "iqr": 4.0,
+          "lower_bound": 3.0,
+          "upper_bound": 19.0,
+          "outlier_count": 13,
+          "outlier_pct": 3.29
+        },
+        "G3": {
+          "q1": 8.0,
+          "q3": 14.0,
+          "iqr": 6.0,
+          "lower_bound": -1.0,
+          "upper_bound": 23.0,
+          "outlier_count": 0,
+          "outlier_pct": 0.0
+        },
+        "age": {
+          "q1": 16.0,
+          "q3": 18.0,
+          "iqr": 2.0,
+          "lower_bound": 13.0,
+          "upper_bound": 21.0,
+          "outlier_count": 1,
+          "outlier_pct": 0.25
+        }
+      },
+      "g3_zero_count": 38,
+      "g3_zero_pct": 9.62
+    },
+    "categorical_chi2_tests": [
+      {
+        "variable": "higher",
+        "chi2": 12.156,
+        "p_value": 0.002293,
+        "dof": 2,
+        "cramers_v": 0.1754,
+        "significant_005": true
+      },
+      {
+        "variable": "schoolsup",
+        "chi2": 12.115,
+        "p_value": 0.00234,
+        "dof": 2,
+        "cramers_v": 0.1751,
+        "significant_005": true
+      },
+      {
+        "variable": "Mjob",
+        "chi2": 15.765,
+        "p_value": 0.045865,
+        "dof": 8,
+        "cramers_v": 0.1413,
+        "significant_005": true
+      },
+      {
+        "variable": "Fjob",
+        "chi2": 14.566,
+        "p_value": 0.068159,
+        "dof": 8,
+        "cramers_v": 0.1358,
+        "significant_005": false
+      },
+      {
+        "variable": "address",
+        "chi2": 6.658,
+        "p_value": 0.035837,
+        "dof": 2,
+        "cramers_v": 0.1298,
+        "significant_005": true
+      },
+      {
+        "variable": "internet",
+        "chi2": 4.503,
+        "p_value": 0.105236,
+        "dof": 2,
+        "cramers_v": 0.1068,
+        "significant_005": false
+      },
+      {
+        "variable": "paid",
+        "chi2": 4.456,
+        "p_value": 0.107721,
+        "dof": 2,
+        "cramers_v": 0.1062,
+        "significant_005": false
+      },
+      {
+        "variable": "sex",
+        "chi2": 3.1,
+        "p_value": 0.212233,
+        "dof": 2,
+        "cramers_v": 0.0886,
+        "significant_005": false
+      },
+      {
+        "variable": "school",
+        "chi2": 2.813,
+        "p_value": 0.24499,
+        "dof": 2,
+        "cramers_v": 0.0844,
+        "significant_005": false
+      },
+      {
+        "variable": "activities",
+        "chi2": 1.468,
+        "p_value": 0.480003,
+        "dof": 2,
+        "cramers_v": 0.061,
+        "significant_005": false
+      },
+      {
+        "variable": "famsup",
+        "chi2": 1.424,
+        "p_value": 0.490716,
+        "dof": 2,
+        "cramers_v": 0.06,
+        "significant_005": false
+      }
+    ],
+    "sensitive_group_distributions": {
+      "sex": {
+        "F": {
+          "Bajo": 36.06,
+          "Medio": 41.83,
+          "Alto": 22.12
+        },
+        "M": {
+          "Bajo": 29.41,
+          "Medio": 41.71,
+          "Alto": 28.88
+        }
+      },
+      "school": {
+        "GP": {
+          "Bajo": 32.38,
+          "Medio": 40.97,
+          "Alto": 26.65
+        },
+        "MS": {
+          "Bajo": 36.96,
+          "Medio": 47.83,
+          "Alto": 15.22
+        }
+      },
+      "address": {
+        "R": {
+          "Bajo": 37.5,
+          "Medio": 47.73,
+          "Alto": 14.77
+        },
+        "U": {
+          "Bajo": 31.6,
+          "Medio": 40.07,
+          "Alto": 28.34
+        }
+      }
+    }
+  }
+}
